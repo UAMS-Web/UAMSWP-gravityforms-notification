@@ -1,7 +1,5 @@
 <!-- cspell:ignore uamswp gravityforms -->
 
-Written against v0.2.0.
-
 The plugin is one PHP file, `uamswp-gravityforms-notification.php`, with one function and no settings, options, database tables or admin screens.
 
 ## The hook

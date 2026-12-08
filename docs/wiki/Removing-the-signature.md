@@ -1,7 +1,5 @@
 <!-- cspell:ignore uamswp -->
 
-Written against v0.2.0.
-
 A site that has the plugin active but does not want the `Submitted at` line in its notifications can remove the plugin's filter, or deactivate the plugin. The plugin has no setting for this.
 
 1. **To turn it off everywhere on a site,** deactivate the plugin under *Plugins*. Nothing else needs undoing: the plugin stores no options and changes no forms.

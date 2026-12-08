@@ -1,5 +1,3 @@
-Written against v0.2.0.
-
 At the end of this walkthrough a form's notification email ends with a line naming the page the form was submitted from.
 
 1. **Install and activate the plugin** as the [README](https://github.com/UAMS-Web/UAMSWP-gravityforms-notification#installation) describes. Gravity Forms must be active on the same site. The plugin has no settings page, and nothing appears in the admin menu.

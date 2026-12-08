@@ -1,7 +1,5 @@
 <!-- cspell:ignore multisite uamswp -->
 
-Written against v0.2.0.
-
 - [The notification has no Submitted at line](#the-notification-has-no-submitted-at-line)
 - [The line reads Submitted at with no address](#the-line-reads-submitted-at-with-no-address)
 - [The line appears on notifications that should not have it](#the-line-appears-on-notifications-that-should-not-have-it)
