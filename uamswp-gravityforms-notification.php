@@ -34,6 +34,3 @@ function uamswp_gform_notification_url(array $notification): array
 
     return $notification;
 }
-
-$uamswp_phpcs_probe = 'probe';
-echo $uamswp_phpcs_probe;
