@@ -4,10 +4,12 @@ name: CI
 #
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so this plugin does not
-# carry a copy that drifts. The call switches on the two jobs only a plugin runs
-# (`floor-lint`, `download-archive`), runs on Linux only, mutates the plugin file, and
-# runs the plugin's unit suite as `composer test:unit`. `phpcs` stays off: this plugin has no
-# PHPCS configuration. The chain's own header lists every input and its default.
+# carry a copy that drifts. The call switches on the three jobs only a plugin runs
+# (`floor-lint`, `download-archive`, `phpcs`), runs on Linux only, mutates the plugin file, and
+# runs the plugin's unit suite as `composer test:unit`. `phpcs` runs the WordPress security
+# sniffs in `phpcs.xml.dist` as `composer test:phpcs`. `changed-tests` runs at the chain's default
+# (on, over `tests/Unit`), because those tests load neither WordPress nor a database. The chain's own header lists every input and
+# its default.
 #
 # The `mutate` job runs `composer mutate` on the plugin file: a pull request or push mutates it
 # only when it changes, and a manual or scheduled run mutates it whole. The script passes `--covered-only`
@@ -31,7 +33,7 @@ name: CI
 # What the plugin carries for the call, because the called jobs check out this repository:
 # `.github/actions/setup/action.yml`, the synced `.claude/skills` scripts (including
 # `pest-testing`, which the chain's `pest` job runs), the Composer scripts `test:pint`,
-# `test:refactor`, `stan` and `test:unit`, and `scripts/lint-floor.php`.
+# `test:refactor`, `test:phpcs`, `stan` and `test:unit`, and `scripts/lint-floor.php`.
 
 on:
   pull_request:
@@ -56,7 +58,7 @@ permissions:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.17.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.30.1
     with:
       linux-only: true
       mutate-paths: uamswp-gravityforms-notification.php
@@ -64,6 +66,7 @@ jobs:
       floor-lint-php: '8.2'
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
+      phpcs: true
       pest-command: composer test:unit
 
   integration:
