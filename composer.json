@@ -44,7 +44,8 @@
         "test:refactor:sweep": "rector process --dry-run --config=rector-sweep.php",
         "pint": "pint",
         "test:pint": "pint --test",
-        "test:phpcs": "phpcs"
+        "test:phpcs": "phpcs",
+        "test:mutation-instrument": "php .claude/skills/pcov-setup/scripts/check-mutation-instrument.php --source=uamswp-gravityforms-notification.php"
     },
     "scripts-descriptions": {
         "setup:integration": "Install the Integration suite's own Composer setup (PHPUnit 9.6, wp-phpunit, the polyfills).",
@@ -60,7 +61,8 @@
         "test:refactor:sweep": "Report what the sweep Rector profile would change.",
         "pint": "Reformat first-party PHP with Pint.",
         "test:pint": "Check formatting with Pint without changing files.",
-        "test:phpcs": "Run the WordPress security sniffs (output escaping, nonce verification, input sanitization, prepared SQL) over the plugin's PHP."
+        "test:phpcs": "Run the WordPress security sniffs (output escaping, nonce verification, input sanitization, prepared SQL) over the plugin's PHP.",
+        "test:mutation-instrument": "Check that a mutant child launches and reaches test discovery, copying the plugin file so the default-invocation probe runs."
     },
     "autoload-dev": {
         "psr-4": {
