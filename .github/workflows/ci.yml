@@ -5,9 +5,10 @@ name: CI
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so this plugin does not
 # carry a copy that drifts. The call switches on the three jobs only a plugin runs
-# (`floor-lint`, `download-archive`, `phpcs`), runs on Linux only, mutates the plugin file, and
-# runs the plugin's unit suite as `composer test:unit`. `phpcs` runs the WordPress security
-# sniffs in `phpcs.xml.dist` as `composer test:phpcs`. `changed-tests` runs at the chain's default
+# (`floor-lint`, `download-archive`, `phpcs`), mutates the plugin file, and runs the plugin's unit
+# suite as `composer test:unit` on Linux, Windows and macOS. Every other job runs on Linux only.
+# `phpcs` runs the WordPress security sniffs in `phpcs.xml.dist` as `composer test:phpcs`.
+# `changed-tests` runs at the chain's default
 # (on, over `tests/Unit`), because those tests load neither WordPress nor a database. The chain's own header lists every input and
 # its default.
 #
@@ -60,7 +61,10 @@ jobs:
   checks:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
-      linux-only: true
+      # Pest runs on Linux, Windows and macOS: the plugin is developed on Windows and macOS, and the unit suite
+      # quotes a shell command and builds a path in the system temporary directory, which differ by platform.
+      # Every other job runs on Linux only, the chain's default (decided on #103).
+      all-platform-jobs: pest
       mutate-paths: uamswp-gravityforms-notification.php
       floor-lint: true
       floor-lint-php: '8.2'
