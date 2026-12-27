@@ -62,10 +62,9 @@ jobs:
   checks:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     with:
-      # Pest runs on Linux, Windows and macOS: the plugin is developed on Windows and macOS, and the unit suite
-      # quotes a shell command and builds a path in the system temporary directory, which differ by platform.
-      # Every other job runs on Linux only, the chain's default (decided on #103).
-      all-platform-jobs: pest
+      # The unit tests run on Linux, Windows and macOS; the chain decides which other jobs do
+      # (UAMS-Web/uams-claude-skills#1387).
+      linux-only: false
       mutate-paths: uamswp-gravityforms-notification.php
       floor-lint: true
       floor-lint-php: '8.2'
